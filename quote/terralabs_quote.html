@@ -1,498 +1,548 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Terralabs — Project Quote</title>
+  <title>Terralabs — Project Quote TRL-2026-047</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f4f6f3;
+      background: #eef1ec;
       color: #1a1a1a;
-      padding: 32px 20px;
+      padding: 32px 18px;
     }
     .page {
       max-width: 860px;
       margin: 0 auto;
-      background: #ffffff;
+      background: #fff;
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      box-shadow: 0 4px 28px rgba(0,0,0,0.11);
     }
 
-    /* ── Header ── */
+    /* HEADER */
     .header {
-      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
-      padding: 36px 40px 28px;
+      background: linear-gradient(135deg, #1b3a2d 0%, #2d6a4f 100%);
+      padding: 34px 40px 26px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
     }
-    .brand { color: #fff; }
-    .brand h1 { font-size: 28px; font-weight: 700; letter-spacing: 1px; }
-    .brand .tagline { font-size: 12px; color: #95d5b2; margin-top: 3px; letter-spacing: 0.5px; }
-    .quote-meta { text-align: right; color: #b7e4c7; font-size: 12px; line-height: 1.7; }
-    .quote-meta .qnum { font-size: 16px; font-weight: 700; color: #fff; }
+    .brand h1 { font-size: 27px; font-weight: 800; color: #fff; letter-spacing: 2px; }
+    .brand .sub { font-size: 11px; color: #95d5b2; margin-top: 3px; letter-spacing: 0.6px; }
+    .q-meta { text-align: right; color: #b7e4c7; font-size: 12px; line-height: 1.75; }
+    .q-meta .qnum { font-size: 15px; font-weight: 700; color: #fff; }
 
-    /* ── Section titles ── */
-    .section { padding: 28px 40px; border-bottom: 1px solid #e8ede9; }
-    .section:last-child { border-bottom: none; }
-    .section-title {
+    /* EQUIPMENT BANNER */
+    .equip-banner {
+      background: #f0f7f2;
+      border-left: 5px solid #2d6a4f;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .equip-badge {
+      background: #2d6a4f;
+      color: #fff;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+    .equip-text { font-size: 13px; color: #1b3a2d; }
+    .equip-text strong { font-size: 14px; }
+    .equip-specs { display: flex; gap: 18px; margin-top: 4px; flex-wrap: wrap; }
+    .equip-specs span { font-size: 11.5px; color: #555; }
+    .equip-specs span b { color: #2d6a4f; }
+
+    /* SECTION */
+    .section { padding: 26px 40px; border-bottom: 1px solid #e8edea; }
+    .section:last-child { border-bottom: none; }
+    .stitle {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: #2d6a4f;
       margin-bottom: 14px;
     }
 
-    /* ── Project info ── */
+    /* PROJECT INFO */
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 40px; }
     .info-row { display: flex; flex-direction: column; }
-    .info-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #888; margin-bottom: 2px; }
-    .info-value { font-size: 13.5px; font-weight: 600; color: #1a1a1a; }
+    .ilabel { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: #999; margin-bottom: 2px; }
+    .ival { font-size: 13px; font-weight: 600; color: #1a1a1a; }
 
-    /* ── Deliverables ── */
-    .deliverables { list-style: none; }
-    .deliverables li {
-      padding: 7px 0 7px 18px;
+    /* DELIVERABLES */
+    .deliv { list-style: none; }
+    .deliv li {
+      padding: 7px 0 7px 20px;
       position: relative;
-      font-size: 13px;
+      font-size: 12.5px;
       border-bottom: 1px dashed #eee;
       color: #2c3e30;
+      line-height: 1.45;
     }
-    .deliverables li:last-child { border-bottom: none; }
-    .deliverables li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: #2d6a4f;
-      font-weight: 700;
-    }
+    .deliv li:last-child { border-bottom: none; }
+    .deliv li::before { content: '✓'; position: absolute; left: 0; color: #2d6a4f; font-weight: 800; }
 
-    /* ── Rate comparison ── */
-    .rate-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .rate-table th {
+    /* RATE TABLE */
+    .rt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .rt th {
       background: #f0f4f1;
       padding: 9px 12px;
       text-align: left;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #555;
-      border-bottom: 2px solid #d0ddd2;
+      letter-spacing: 0.9px;
+      color: #666;
+      border-bottom: 2px solid #ccddd0;
     }
-    .rate-table td { padding: 9px 12px; border-bottom: 1px solid #eef1ee; }
-    .rate-table tr:last-child td { border-bottom: none; }
-    .rate-table .intl { color: #888; font-size: 12px; }
-    .rate-table .local { color: #1b4332; font-weight: 600; }
-    .rate-table .saving { color: #2d6a4f; font-size: 12px; }
+    .rt th:not(:first-child) { text-align: right; }
+    .rt td { padding: 9px 12px; border-bottom: 1px solid #eef1ee; vertical-align: middle; }
+    .rt td:not(:first-child) { text-align: right; }
+    .rt tr:last-child td { border-bottom: none; }
+    .rt .intl { color: #999; }
+    .rt .local { color: #1b3a2d; font-weight: 700; }
+    .rt .saving { color: #2d6a4f; font-size: 11.5px; font-weight: 600; }
+    .rt .role-sub { font-size: 11px; color: #aaa; margin-top: 1px; }
 
-    /* ── Phase breakdown ── */
-    .phase-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .phase-table th {
-      background: #1b4332;
-      color: #b7e4c7;
-      padding: 9px 12px;
+    /* PHASE TABLE */
+    .pt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .pt th {
+      background: #1b3a2d;
+      color: #95d5b2;
+      padding: 9px 13px;
       text-align: left;
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
     }
-    .phase-table th:not(:first-child) { text-align: right; }
-    .phase-table td { padding: 9px 12px; border-bottom: 1px solid #eef1ee; vertical-align: top; }
-    .phase-table td:not(:first-child) { text-align: right; }
-    .phase-table tr:nth-child(even) td { background: #f9fbf9; }
-    .phase-table .phase-name { font-weight: 600; color: #1b4332; }
-    .phase-table .phase-desc { font-size: 11px; color: #777; margin-top: 2px; }
-    .phase-table .subtotal td {
-      background: #eef4f0;
-      font-weight: 700;
-      border-top: 2px solid #2d6a4f;
-    }
+    .pt th:not(:first-child) { text-align: right; }
+    .pt td { padding: 9px 13px; border-bottom: 1px solid #eef1ee; vertical-align: top; }
+    .pt td:not(:first-child) { text-align: right; white-space: nowrap; }
+    .pt tr:nth-child(even) td { background: #f9fbf9; }
+    .pt .pname { font-weight: 600; color: #1b3a2d; }
+    .pt .pdesc { font-size: 11px; color: #888; margin-top: 2px; line-height: 1.4; }
+    .pt .tot td { background: #eaf2ec; font-weight: 700; border-top: 2px solid #2d6a4f; border-bottom: none; }
+    .pt .tot td:first-child { color: #1b3a2d; }
+    .pt .tot .local { color: #1b3a2d; font-size: 14px; }
+    .pt .tot .intl { color: #aaa; font-size: 13px; }
 
-    /* ── Totals ── */
-    .totals-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-    }
-    .total-card {
-      border-radius: 8px;
-      padding: 18px 20px;
-      text-align: center;
-    }
-    .total-card.intl-card { background: #f5f5f5; border: 1px solid #ddd; }
-    .total-card.local-card { background: #1b4332; color: #fff; }
-    .total-card.save-card { background: #d8f3dc; border: 1px solid #95d5b2; }
-    .total-card .card-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-    .total-card.intl-card .card-label { color: #999; }
-    .total-card.local-card .card-label { color: #95d5b2; }
-    .total-card.save-card .card-label { color: #2d6a4f; }
-    .total-card .card-amount { font-size: 22px; font-weight: 700; }
-    .total-card.intl-card .card-amount { color: #555; }
-    .total-card.local-card .card-amount { color: #fff; }
-    .total-card.save-card .card-amount { color: #1b4332; }
-    .total-card .card-sub { font-size: 11px; margin-top: 4px; }
-    .total-card.intl-card .card-sub { color: #aaa; }
-    .total-card.local-card .card-sub { color: #95d5b2; }
-    .total-card.save-card .card-sub { color: #40916c; }
+    /* SUMMARY CARDS */
+    .cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .card { border-radius: 8px; padding: 18px 20px; text-align: center; }
+    .card.c-intl { background: #f5f5f5; border: 1px solid #ddd; }
+    .card.c-local { background: #1b3a2d; }
+    .card.c-save { background: #d8f3dc; border: 1px solid #95d5b2; }
+    .card .cl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.1px; margin-bottom: 6px; }
+    .card.c-intl .cl { color: #aaa; }
+    .card.c-local .cl { color: #95d5b2; }
+    .card.c-save .cl { color: #2d6a4f; }
+    .card .ca { font-size: 23px; font-weight: 800; }
+    .card.c-intl .ca { color: #666; }
+    .card.c-local .ca { color: #fff; }
+    .card.c-save .ca { color: #1b3a2d; }
+    .card .cs { font-size: 11px; margin-top: 4px; }
+    .card.c-intl .cs { color: #bbb; }
+    .card.c-local .cs { color: #74c69d; }
+    .card.c-save .cs { color: #52b788; }
 
-    /* ── Timeline ── */
-    .timeline { display: flex; gap: 0; }
-    .tl-phase {
-      flex: 1;
-      padding: 10px 12px;
-      border-right: 1px solid #d0ddd2;
-      font-size: 11.5px;
-    }
-    .tl-phase:last-child { border-right: none; }
-    .tl-num { font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; color: #aaa; }
-    .tl-name { font-weight: 600; color: #1b4332; margin: 2px 0; font-size: 12px; }
-    .tl-weeks { font-size: 11px; color: #666; }
-    .tl-bar {
-      height: 4px;
-      border-radius: 2px;
-      margin-top: 6px;
-      background: #2d6a4f;
-    }
+    /* TIMELINE */
+    .tl { display: flex; border: 1px solid #dde8df; border-radius: 7px; overflow: hidden; }
+    .tlp { flex: 1; padding: 11px 13px; border-right: 1px solid #dde8df; }
+    .tlp:last-child { border-right: none; }
+    .tlp .tn { font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; color: #bbb; }
+    .tlp .tm { font-size: 12px; font-weight: 600; color: #1b3a2d; margin: 3px 0 2px; }
+    .tlp .tw { font-size: 11px; color: #888; }
+    .tlp .tb { height: 4px; border-radius: 2px; margin-top: 7px; }
 
-    /* ── Terms ── */
-    .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; font-size: 12.5px; }
-    .term { display: flex; gap: 8px; padding: 5px 0; }
-    .term-key { color: #888; min-width: 100px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; padding-top: 1px; }
-    .term-val { color: #1a1a1a; font-weight: 500; }
+    /* PAYMENT */
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 36px; }
+    .pay-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #eee; }
+    .pay-row:last-child, .pay-row:nth-last-child(-n+2) { border-bottom: none; }
+    .pay-key { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #999; min-width: 96px; padding-top: 2px; flex-shrink: 0; }
+    .pay-val { font-size: 12.5px; font-weight: 500; color: #1a1a1a; }
 
-    /* ── Footer ── */
+    /* FOOTER */
     .footer {
-      background: #1b4332;
+      background: #1b3a2d;
       padding: 20px 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .footer .f-left { color: #95d5b2; font-size: 12px; }
-    .footer .f-right { color: #52b788; font-size: 11px; text-align: right; }
+    .fl { color: #95d5b2; font-size: 12px; line-height: 1.6; }
+    .fl strong { color: #fff; font-size: 15px; }
+    .fr { text-align: right; color: #52b788; font-size: 11px; line-height: 1.7; }
 
-    .note { font-size: 11.5px; color: #777; margin-top: 10px; line-height: 1.6; }
-    .highlight { color: #2d6a4f; font-weight: 600; }
+    .note { font-size: 11px; color: #888; margin-top: 12px; line-height: 1.65; }
   </style>
 </head>
 <body>
 <div class="page">
 
-  <!-- ── HEADER ── -->
+  <!-- HEADER -->
   <div class="header">
     <div class="brand">
       <h1>TERRALABS</h1>
-      <div class="tagline">Agricultural Intelligence &amp; Precision Sensing Software</div>
+      <div class="sub">Precision Agricultural Instrument Software &amp; Calibration Systems</div>
     </div>
-    <div class="quote-meta">
+    <div class="q-meta">
       <div class="qnum">QUOTE #TRL-2026-047</div>
-      <div>Date: 28 June 2026</div>
-      <div>Valid for: 30 days</div>
-      <div>Currency: USD</div>
+      <div>Date issued: 28 June 2026</div>
+      <div>Valid until: 28 July 2026</div>
+      <div>Currency: USD / KES</div>
     </div>
   </div>
 
-  <!-- ── PROJECT INFO ── -->
+  <!-- EQUIPMENT BANNER -->
+  <div class="equip-banner">
+    <div class="equip-badge">Target Equipment</div>
+    <div class="equip-text">
+      <strong>Digital Flame Photometer — Model 381</strong> &nbsp;|&nbsp; ESICO (Environmental &amp; Scientific Instruments Co.) · ISO 9001:2015
+      <div class="equip-specs">
+        <span><b>Elements:</b> Na · K · Ca · Li</span>
+        <span><b>Range:</b> 0–100 ppm (Na/K)</span>
+        <span><b>Accuracy:</b> ±2% (&lt;40 ppm)</span>
+        <span><b>Application:</b> Soil Testing Labs</span>
+        <span><b>Flame:</b> LPG + dry oil-free air</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT INFO -->
   <div class="section">
-    <div class="section-title">Project Information</div>
+    <div class="stitle">Project Information</div>
     <div class="info-grid">
       <div class="info-row">
-        <span class="info-label">Project</span>
-        <span class="info-value">NIR Calibration &amp; Spectral Analysis Tools</span>
+        <span class="ilabel">Project Name</span>
+        <span class="ival">Flame Photometer Calibration &amp; LIMS Software Suite</span>
       </div>
       <div class="info-row">
-        <span class="info-label">Client</span>
-        <span class="info-value">Mississippi State University — Dept. of Agricultural &amp; Biological Engineering</span>
+        <span class="ilabel">Client / Lab</span>
+        <span class="ival">Soil &amp; Agricultural Analysis Laboratory</span>
       </div>
-      <div class="info-row" style="margin-top:12px">
-        <span class="info-label">Research Lead</span>
-        <span class="info-value">Dr. Lucas Ferreira (Supervisor)</span>
+      <div class="info-row" style="margin-top:11px">
+        <span class="ilabel">Service Provider</span>
+        <span class="ival">Terralabs Ltd — Nairobi, Kenya</span>
       </div>
-      <div class="info-row" style="margin-top:12px">
-        <span class="info-label">Service Provider</span>
-        <span class="info-value">Terralabs Ltd, Nairobi, Kenya</span>
+      <div class="info-row" style="margin-top:11px">
+        <span class="ilabel">Engagement Type</span>
+        <span class="ival">Fixed-Scope, Milestone-Based</span>
       </div>
-      <div class="info-row" style="margin-top:12px">
-        <span class="info-label">Domain</span>
-        <span class="info-value">Proximal/Remote Sensing · Digital Twins · AI/ML · Robotics</span>
+      <div class="info-row" style="margin-top:11px">
+        <span class="ilabel">Technology</span>
+        <span class="ival">Python · SQLite/PostgreSQL · React · PDF/CSV Export · REST API</span>
       </div>
-      <div class="info-row" style="margin-top:12px">
-        <span class="info-label">Engagement Type</span>
-        <span class="info-value">Fixed-Scope / Milestone-Based</span>
+      <div class="info-row" style="margin-top:11px">
+        <span class="ilabel">Licensing</span>
+        <span class="ival">Open-source stack — zero proprietary software fees</span>
       </div>
     </div>
   </div>
 
-  <!-- ── DELIVERABLES ── -->
+  <!-- DELIVERABLES -->
   <div class="section">
-    <div class="section-title">Scope &amp; Deliverables</div>
-    <ul class="deliverables">
-      <li>NIR spectra data ingestion pipeline — multi-format support (SPA, CSV, ASD, Bruker)</li>
-      <li>Spectral preprocessing engine (baseline correction, smoothing, scatter correction, normalization)</li>
-      <li>Calibration model suite — PLS, PCR, and ML-based (SVR, CNN-1D) with cross-validation</li>
-      <li>Reference vs. measured spectra comparison tool (structure &amp; content validation)</li>
-      <li>Model performance reporting — RMSECV, RMSEP, R², bias diagnostics</li>
-      <li>Digital twin data ingestion adapter (sensor telemetry, robotics feed compatibility)</li>
-      <li>Python SDK / CLI — open-source, no proprietary dependencies</li>
-      <li>Unit + integration test suite (&gt;80% coverage), CI/CD via GitHub Actions</li>
-      <li>Technical documentation &amp; API reference (Sphinx/ReadTheDocs)</li>
-      <li>Handover session + 30-day post-delivery support</li>
+    <div class="stitle">Scope &amp; Deliverables</div>
+    <ul class="deliv">
+      <li>Multi-element calibration curve engine — automated standard curve fitting (Na, K, Ca, Li) using linear &amp; polynomial regression with R² reporting</li>
+      <li>Standard solution management — track concentrations, preparation dates, lot numbers, and expiry with alerts</li>
+      <li>Sample intake &amp; results logging — unique sample IDs, client info, reading entry, auto-conversion to ppm from LED display values</li>
+      <li>QC/QA module — repeatability checks (±2 count tolerance), drift detection, instrument blank &amp; spike recovery tracking</li>
+      <li>Automated PDF &amp; CSV soil reports — formatted results for Na, K, Ca, Li with pass/fail flags against agronomic thresholds</li>
+      <li>Instrument maintenance log — ignition filament cycles, compressor hours, filter change reminders</li>
+      <li>Desktop application (Windows/Linux) + optional web interface for multi-user lab environments</li>
+      <li>Data export integration — Excel-compatible output, batch reporting for multiple samples</li>
+      <li>Unit &amp; integration test suite (&gt;80% coverage) with CI via GitHub Actions</li>
+      <li>User documentation, SOPs, and 30-day post-delivery support</li>
     </ul>
   </div>
 
-  <!-- ── RATE COMPARISON ── -->
+  <!-- RATE CARD -->
   <div class="section">
-    <div class="section-title">Rate Card — International Benchmark vs. Terralabs Kenya</div>
-    <table class="rate-table">
+    <div class="stitle">Rate Card — International Benchmark vs. Terralabs Kenya</div>
+    <table class="rt">
       <thead>
         <tr>
           <th>Role</th>
-          <th>International Rate<br/>(US / EU Market)</th>
-          <th>Terralabs Rate<br/>(Kenya)</th>
+          <th>Intl. Rate (US/EU)</th>
+          <th>Terralabs Rate (Kenya)</th>
           <th>Locality Saving</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Lead ML / Spectroscopy Scientist</strong><br/><span style="font-size:11px;color:#999">Calibration modelling, PLS/ML expertise</span></td>
-          <td class="intl">$155 / hr</td>
-          <td class="local">$58 / hr</td>
-          <td class="saving">▼ 63%</td>
-        </tr>
-        <tr>
-          <td><strong>Senior ML Engineer</strong><br/><span style="font-size:11px;color:#999">Python, scikit-learn, PyTorch, pipeline dev</span></td>
-          <td class="intl">$130 / hr</td>
-          <td class="local">$45 / hr</td>
-          <td class="saving">▼ 65%</td>
-        </tr>
-        <tr>
-          <td><strong>Software Engineer</strong><br/><span style="font-size:11px;color:#999">SDK, CLI, GitHub Actions, integrations</span></td>
+          <td>
+            <strong>Lead Software Engineer</strong>
+            <div class="role-sub">Python, desktop/web app, database design</div>
+          </td>
           <td class="intl">$110 / hr</td>
           <td class="local">$38 / hr</td>
           <td class="saving">▼ 65%</td>
         </tr>
         <tr>
-          <td><strong>QA / Validation Engineer</strong><br/><span style="font-size:11px;color:#999">Test suites, spectral validation, QA reports</span></td>
-          <td class="intl">$78 / hr</td>
-          <td class="local">$28 / hr</td>
-          <td class="saving">▼ 64%</td>
+          <td>
+            <strong>Data / Calibration Scientist</strong>
+            <div class="role-sub">Curve fitting, regression, QC algorithms, ppm maths</div>
+          </td>
+          <td class="intl">$130 / hr</td>
+          <td class="local">$45 / hr</td>
+          <td class="saving">▼ 65%</td>
         </tr>
         <tr>
-          <td><strong>Project Manager</strong><br/><span style="font-size:11px;color:#999">Milestones, reporting, client liaison</span></td>
+          <td>
+            <strong>Frontend / UI Engineer</strong>
+            <div class="role-sub">React dashboard, forms, report layouts</div>
+          </td>
+          <td class="intl">$100 / hr</td>
+          <td class="local">$35 / hr</td>
+          <td class="saving">▼ 65%</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>QA / Validation Engineer</strong>
+            <div class="role-sub">Test suites, lab workflow validation, accuracy testing</div>
+          </td>
+          <td class="intl">$78 / hr</td>
+          <td class="local">$27 / hr</td>
+          <td class="saving">▼ 65%</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Project Manager</strong>
+            <div class="role-sub">Milestones, lab stakeholder liaison, delivery oversight</div>
+          </td>
           <td class="intl">$95 / hr</td>
-          <td class="local">$32 / hr</td>
-          <td class="saving">▼ 66%</td>
+          <td class="local">$30 / hr</td>
+          <td class="saving">▼ 68%</td>
         </tr>
       </tbody>
     </table>
-    <p class="note">KES equivalent at 1 USD = 130 KES. Rates reflect senior-level professionals with published research &amp; production ML systems experience.</p>
+    <p class="note">KES equivalent at 1 USD = 130 KES &nbsp;|&nbsp; Rates reflect senior-level professionals with analytical instrumentation software experience.</p>
   </div>
 
-  <!-- ── PHASE BREAKDOWN ── -->
+  <!-- PHASE BREAKDOWN -->
   <div class="section">
-    <div class="section-title">Project Phase Breakdown &amp; Costing</div>
-    <table class="phase-table">
+    <div class="stitle">Phase Breakdown &amp; Costing</div>
+    <table class="pt">
       <thead>
         <tr>
           <th>Phase</th>
           <th>Duration</th>
           <th>Hours</th>
-          <th>Intl. Est.</th>
+          <th>Intl. Equiv.</th>
           <th>Terralabs Fee</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>
-            <div class="phase-name">1. Discovery &amp; Technical Scoping</div>
-            <div class="phase-desc">Requirements, data audit, architecture design, tooling decisions</div>
-          </td>
-          <td>2 wks</td>
-          <td>65 hrs</td>
-          <td class="intl">$8,060</td>
-          <td class="local">$2,980</td>
-        </tr>
-        <tr>
-          <td>
-            <div class="phase-name">2. Data Pipeline &amp; Preprocessing</div>
-            <div class="phase-desc">Ingestion adapters, spectral preprocessing (SNV, MSC, SG, baseline), format normalization</div>
-          </td>
-          <td>3 wks</td>
-          <td>130 hrs</td>
-          <td class="intl">$14,950</td>
-          <td class="local">$5,180</td>
-        </tr>
-        <tr>
-          <td>
-            <div class="phase-name">3. Calibration Engine Development</div>
-            <div class="phase-desc">PLS/PCR models, ML models (SVR, 1D-CNN), cross-validation, hyperparameter tuning</div>
-          </td>
-          <td>5 wks</td>
-          <td>250 hrs</td>
-          <td class="intl">$31,500</td>
-          <td class="local">$11,360</td>
-        </tr>
-        <tr>
-          <td>
-            <div class="phase-name">4. Spectra Comparison &amp; Validation Tools</div>
-            <div class="phase-desc">Ref vs measured diff tools, RMSEP/R² diagnostics, outlier detection, visual reports</div>
-          </td>
-          <td>3 wks</td>
-          <td>155 hrs</td>
-          <td class="intl">$17,750</td>
-          <td class="local">$5,820</td>
-        </tr>
-        <tr>
-          <td>
-            <div class="phase-name">5. Digital Twin &amp; Robotics Integration</div>
-            <div class="phase-desc">Sensor telemetry adapter, real-time feed compatibility, API endpoints</div>
-          </td>
-          <td>2 wks</td>
-          <td>100 hrs</td>
-          <td class="intl">$11,800</td>
-          <td class="local">$4,050</td>
-        </tr>
-        <tr>
-          <td>
-            <div class="phase-name">6. SDK, CLI &amp; Testing</div>
-            <div class="phase-desc">Python SDK packaging, CLI tooling, unit + integration tests, CI/CD pipeline</div>
-          </td>
-          <td>2 wks</td>
-          <td>105 hrs</td>
-          <td class="intl">$10,850</td>
-          <td class="local">$3,930</td>
-        </tr>
-        <tr>
-          <td>
-            <div class="phase-name">7. Documentation &amp; Handover</div>
-            <div class="phase-desc">API docs, user guide, Sphinx/ReadTheDocs, handover session, 30-day support</div>
+            <div class="pname">1. Discovery &amp; Requirements</div>
+            <div class="pdesc">Lab workflow analysis, instrument spec review (Model 381), data schema design, SOP mapping</div>
           </td>
           <td>1 wk</td>
-          <td>55 hrs</td>
-          <td class="intl">$6,300</td>
-          <td class="local">$2,290</td>
+          <td>40 hrs</td>
+          <td class="intl">$4,800</td>
+          <td class="local">$1,540</td>
         </tr>
-        <tr class="subtotal">
-          <td><strong>TOTAL</strong></td>
-          <td><strong>18 weeks</strong></td>
-          <td><strong>860 hrs</strong></td>
-          <td class="intl"><strong>$101,210</strong></td>
-          <td class="local"><strong>$35,610</strong></td>
+        <tr>
+          <td>
+            <div class="pname">2. Calibration Curve Engine</div>
+            <div class="pdesc">Multi-point standard curve fitting for Na, K, Ca, Li; R² validation; regression algorithms; ppm interpolation</div>
+          </td>
+          <td>3 wks</td>
+          <td>110 hrs</td>
+          <td class="intl">$13,750</td>
+          <td class="local">$4,720</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="pname">3. Sample &amp; Standards Management</div>
+            <div class="pdesc">Sample intake forms, unique ID generation, standard solution tracking (concentration, lot, expiry), database layer</div>
+          </td>
+          <td>2 wks</td>
+          <td>80 hrs</td>
+          <td class="intl">$8,800</td>
+          <td class="local">$3,000</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="pname">4. QC/QA &amp; Drift Detection Module</div>
+            <div class="pdesc">Repeatability checks (±2 count rule), daily drift alerts, blank &amp; spike recovery, instrument flag system</div>
+          </td>
+          <td>2 wks</td>
+          <td>75 hrs</td>
+          <td class="intl">$9,000</td>
+          <td class="local">$3,165</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="pname">5. Reporting &amp; Data Export</div>
+            <div class="pdesc">PDF soil analysis reports (Na/K/Ca/Li results, agronomic flags), CSV/Excel batch export, branded report templates</div>
+          </td>
+          <td>2 wks</td>
+          <td>75 hrs</td>
+          <td class="intl">$8,250</td>
+          <td class="local">$2,820</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="pname">6. Desktop / Web UI</div>
+            <div class="pdesc">Lab-friendly interface (large inputs, single-element workflow), dashboard (daily runs, QC status), multi-user support</div>
+          </td>
+          <td>2 wks</td>
+          <td>85 hrs</td>
+          <td class="intl">$9,350</td>
+          <td class="local">$3,145</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="pname">7. Testing, QA &amp; Validation</div>
+            <div class="pdesc">Unit + integration tests, real standard solution validation runs, accuracy regression against instrument spec (±2%)</div>
+          </td>
+          <td>1 wk</td>
+          <td>50 hrs</td>
+          <td class="intl">$5,200</td>
+          <td class="local">$1,760</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="pname">8. Documentation &amp; Handover</div>
+            <div class="pdesc">User manual, SOPs, API reference, lab technician training session, 30-day support window</div>
+          </td>
+          <td>1 wk</td>
+          <td>40 hrs</td>
+          <td class="intl">$4,400</td>
+          <td class="local">$1,470</td>
+        </tr>
+        <tr class="tot">
+          <td><strong>PROJECT TOTAL</strong></td>
+          <td><strong>14 weeks</strong></td>
+          <td><strong>555 hrs</strong></td>
+          <td class="intl"><strong>$63,550</strong></td>
+          <td class="local"><strong>$21,620</strong></td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <!-- ── TOTALS ── -->
+  <!-- SUMMARY CARDS -->
   <div class="section">
-    <div class="section-title">Cost Summary</div>
-    <div class="totals-grid">
-      <div class="total-card intl-card">
-        <div class="card-label">International Market Rate</div>
-        <div class="card-amount">$101,210</div>
-        <div class="card-sub">US / EU equivalent cost</div>
+    <div class="stitle">Cost Summary</div>
+    <div class="cards">
+      <div class="card c-intl">
+        <div class="cl">International Market Rate</div>
+        <div class="ca">$63,550</div>
+        <div class="cs">US / EU equivalent</div>
       </div>
-      <div class="total-card local-card">
-        <div class="card-label">Terralabs Kenya Quote</div>
-        <div class="card-amount">$35,610</div>
-        <div class="card-sub">≈ KES 4,629,300</div>
+      <div class="card c-local">
+        <div class="cl">Terralabs Kenya Quote</div>
+        <div class="ca">$21,620</div>
+        <div class="cs">≈ KES 2,810,600</div>
       </div>
-      <div class="total-card save-card">
-        <div class="card-label">Client Saving</div>
-        <div class="card-amount">$65,600</div>
-        <div class="card-sub">≈ 65% cost reduction</div>
+      <div class="card c-save">
+        <div class="cl">Client Saving</div>
+        <div class="ca">$41,930</div>
+        <div class="cs">≈ 66% cost reduction</div>
       </div>
     </div>
-    <p class="note" style="margin-top:16px">
-      Quote is exclusive of VAT (Kenya standard 16% where applicable to local invoicing).
-      Travel, cloud compute costs, and third-party licensed datasets are billed at cost if required.
-      <strong>Open-source tooling only</strong> — no proprietary software licenses required.
+    <p class="note">
+      Exclusive of VAT (Kenya: 16% on local invoices where applicable). Cloud hosting, third-party lab database licenses, and on-site travel billed at cost if required.
+      All software delivered open-source — <strong>no recurring licence fees</strong>.
     </p>
   </div>
 
-  <!-- ── TIMELINE ── -->
+  <!-- TIMELINE -->
   <div class="section">
-    <div class="section-title">Delivery Timeline — 18 Weeks</div>
-    <div class="timeline">
-      <div class="tl-phase">
-        <div class="tl-num">Phase 1–2</div>
-        <div class="tl-name">Discovery &amp; Pipeline</div>
-        <div class="tl-weeks">Weeks 1–5</div>
-        <div class="tl-bar" style="background:#74c69d;width:100%"></div>
+    <div class="stitle">Delivery Timeline — 14 Weeks</div>
+    <div class="tl">
+      <div class="tlp">
+        <div class="tn">Phase 1</div>
+        <div class="tm">Discovery</div>
+        <div class="tw">Week 1</div>
+        <div class="tb" style="background:#74c69d"></div>
       </div>
-      <div class="tl-phase">
-        <div class="tl-num">Phase 3</div>
-        <div class="tl-name">Calibration Engine</div>
-        <div class="tl-weeks">Weeks 6–10</div>
-        <div class="tl-bar" style="background:#2d6a4f;width:100%"></div>
+      <div class="tlp">
+        <div class="tn">Phase 2–3</div>
+        <div class="tm">Calibration Engine &amp; Data Mgmt</div>
+        <div class="tw">Weeks 2–6</div>
+        <div class="tb" style="background:#2d6a4f"></div>
       </div>
-      <div class="tl-phase">
-        <div class="tl-num">Phase 4–5</div>
-        <div class="tl-name">Validation &amp; Integration</div>
-        <div class="tl-weeks">Weeks 11–15</div>
-        <div class="tl-bar" style="background:#1b4332;width:100%"></div>
+      <div class="tlp">
+        <div class="tn">Phase 4–5</div>
+        <div class="tm">QC/QA &amp; Reporting</div>
+        <div class="tw">Weeks 7–10</div>
+        <div class="tb" style="background:#1b3a2d"></div>
       </div>
-      <div class="tl-phase">
-        <div class="tl-num">Phase 6–7</div>
-        <div class="tl-name">SDK, Tests &amp; Handover</div>
-        <div class="tl-weeks">Weeks 16–18</div>
-        <div class="tl-bar" style="background:#52b788;width:100%"></div>
+      <div class="tlp">
+        <div class="tn">Phase 6</div>
+        <div class="tm">UI Build</div>
+        <div class="tw">Weeks 11–12</div>
+        <div class="tb" style="background:#40916c"></div>
+      </div>
+      <div class="tlp">
+        <div class="tn">Phase 7–8</div>
+        <div class="tm">Testing &amp; Handover</div>
+        <div class="tw">Weeks 13–14</div>
+        <div class="tb" style="background:#52b788"></div>
       </div>
     </div>
   </div>
 
-  <!-- ── PAYMENT TERMS ── -->
+  <!-- PAYMENT TERMS -->
   <div class="section">
-    <div class="section-title">Payment &amp; Terms</div>
-    <div class="terms-grid">
-      <div class="term">
-        <span class="term-key">Milestone 1</span>
-        <span class="term-val">30% on contract signing — $10,683</span>
+    <div class="stitle">Payment Schedule &amp; Terms</div>
+    <div class="pay-grid">
+      <div class="pay-row">
+        <span class="pay-key">Deposit (30%)</span>
+        <span class="pay-val">$6,486 — on contract signing</span>
       </div>
-      <div class="term">
-        <span class="term-key">Milestone 2</span>
-        <span class="term-val">30% on Calibration Engine delivery (Wk 10) — $10,683</span>
+      <div class="pay-row">
+        <span class="pay-key">Milestone 2 (30%)</span>
+        <span class="pay-val">$6,486 — on Calibration Engine delivery (Wk 6)</span>
       </div>
-      <div class="term">
-        <span class="term-key">Milestone 3</span>
-        <span class="term-val">25% on Validation Tools delivery (Wk 15) — $8,903</span>
+      <div class="pay-row">
+        <span class="pay-key">Milestone 3 (25%)</span>
+        <span class="pay-val">$5,405 — on QC/Reporting module delivery (Wk 10)</span>
       </div>
-      <div class="term">
-        <span class="term-key">Final</span>
-        <span class="term-val">15% on final handover &amp; sign-off — $5,342</span>
+      <div class="pay-row">
+        <span class="pay-key">Final (15%)</span>
+        <span class="pay-val">$3,243 — on final handover &amp; sign-off (Wk 14)</span>
       </div>
-      <div class="term">
-        <span class="term-key">Payment</span>
-        <span class="term-val">Bank transfer / M-Pesa Business / SWIFT / Wise</span>
+      <div class="pay-row">
+        <span class="pay-key">Payment Methods</span>
+        <span class="pay-val">Bank transfer · M-Pesa Business · Wise · SWIFT</span>
       </div>
-      <div class="term">
-        <span class="term-key">IP Rights</span>
-        <span class="term-val">Full IP transferred to client on final payment</span>
+      <div class="pay-row">
+        <span class="pay-key">IP &amp; Ownership</span>
+        <span class="pay-val">Full source code &amp; IP transferred to client on final payment</span>
       </div>
-      <div class="term">
-        <span class="term-key">Quote Validity</span>
-        <span class="term-val">30 days from date of issue (expires 28 July 2026)</span>
+      <div class="pay-row">
+        <span class="pay-key">Quote Valid</span>
+        <span class="pay-val">30 days — expires 28 July 2026</span>
       </div>
-      <div class="term">
-        <span class="term-key">Support</span>
-        <span class="term-val">30 days post-delivery bug fixes at no charge</span>
+      <div class="pay-row">
+        <span class="pay-key">Support Included</span>
+        <span class="pay-val">30-day post-delivery bug fixes at no extra charge</span>
       </div>
     </div>
   </div>
 
-  <!-- ── FOOTER ── -->
+  <!-- FOOTER -->
   <div class="footer">
-    <div class="f-left">
-      <strong style="color:#fff;font-size:14px">TERRALABS LTD</strong><br/>
-      Nairobi, Kenya &nbsp;|&nbsp; hello@terralabs.co.ke
+    <div class="fl">
+      <strong>TERRALABS LTD</strong><br/>
+      Nairobi, Kenya &nbsp;·&nbsp; hello@terralabs.co.ke
     </div>
-    <div class="f-right">
-      Prepared by Terralabs Engineering Team<br/>
-      Quote #TRL-2026-047 &nbsp;·&nbsp; 28 June 2026
+    <div class="fr">
+      Quote #TRL-2026-047 &nbsp;·&nbsp; 28 June 2026<br/>
+      Prepared by Terralabs Engineering Team
     </div>
   </div>
 
