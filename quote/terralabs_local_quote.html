@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Terralabs — Local Quotation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f4f2;
+      color: #1a1a1a;
+      padding: 30px 18px;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 20px rgba(0,0,0,0.10);
+    }
+
+    /* HEADER */
+    .header {
+      background: #1b3a2d;
+      padding: 30px 36px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .brand h1 { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: 2px; }
+    .brand .sub { font-size: 11px; color: #95d5b2; margin-top: 3px; }
+    .q-meta { text-align: right; color: #b7e4c7; font-size: 11.5px; line-height: 1.8; }
+    .q-meta .qnum { font-size: 13px; font-weight: 700; color: #fff; }
+
+    /* PARTIES */
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid #e0e6e1;
+    }
+    .party { padding: 20px 36px; }
+    .party:first-child { border-right: 1px solid #e0e6e1; }
+    .party-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #2d6a4f;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .party p { font-size: 12.5px; line-height: 1.65; color: #333; }
+    .party p strong { color: #1a1a1a; font-size: 13px; }
+
+    /* INSTRUMENT STRIP */
+    .instrument {
+      background: #f0f7f2;
+      border-left: 4px solid #2d6a4f;
+      padding: 12px 36px;
+      font-size: 12.5px;
+      color: #1b3a2d;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .instrument strong { font-size: 13px; }
+    .instrument .specs { font-size: 11px; color: #666; margin-left: 4px; }
+
+    /* SECTION */
+    .section { padding: 22px 36px; border-bottom: 1px solid #e8edea; }
+    .section:last-child { border-bottom: none; }
+    .stitle {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #2d6a4f;
+      margin-bottom: 12px;
+    }
+
+    /* SCOPE TABLE */
+    .scope-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .scope-table th {
+      background: #1b3a2d;
+      color: #95d5b2;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+    .scope-table th:last-child { text-align: right; }
+    .scope-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #eef1ee;
+      vertical-align: top;
+    }
+    .scope-table td:last-child { text-align: right; white-space: nowrap; font-weight: 600; color: #1b3a2d; }
+    .scope-table tr:nth-child(even) td { background: #f9fbf9; }
+    .scope-table .desc { font-size: 11px; color: #999; margin-top: 2px; line-height: 1.4; }
+
+    /* TOTALS */
+    .totals { margin-top: 2px; }
+    .tot-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-bottom: 1px dashed #ddd;
+    }
+    .tot-row:last-child { border-bottom: none; }
+    .tot-label { color: #777; margin-right: 60px; font-size: 12px; }
+    .tot-amount { font-weight: 600; min-width: 110px; text-align: right; color: #1a1a1a; }
+    .tot-row.grand {
+      background: #1b3a2d;
+      border-radius: 6px;
+      margin-top: 6px;
+      padding: 12px 16px;
+      border-bottom: none;
+    }
+    .tot-row.grand .tot-label { color: #95d5b2; font-size: 12.5px; font-weight: 600; margin-right: 60px; }
+    .tot-row.grand .tot-amount { color: #fff; font-size: 18px; font-weight: 800; }
+
+    /* PAYMENT */
+    .pay-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .pay-table th {
+      background: #f0f4f1;
+      padding: 8px 12px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #777;
+      border-bottom: 2px solid #ccddd0;
+    }
+    .pay-table th:not(:first-child) { text-align: right; }
+    .pay-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #eef1ee;
+      font-size: 12.5px;
+    }
+    .pay-table td:not(:first-child) { text-align: right; }
+    .pay-table tr:last-child td { border-bottom: none; }
+    .pay-table .amt { font-weight: 700; color: #1b3a2d; }
+    .pay-table .status { font-size: 11px; color: #999; }
+
+    /* TERMS */
+    .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+    .term { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px dashed #eee; font-size: 12px; }
+    .term:last-child, .terms-grid .term:nth-last-child(-n+2) { border-bottom: none; }
+    .tk { color: #aaa; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; min-width: 90px; padding-top: 2px; flex-shrink: 0; }
+    .tv { color: #1a1a1a; font-weight: 500; }
+
+    /* SIGNATURE */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 40px;
+      margin-top: 4px;
+    }
+    .sig-box { border-top: 1.5px solid #ccc; padding-top: 8px; margin-top: 40px; }
+    .sig-name { font-size: 11px; color: #888; }
+    .sig-title { font-size: 10.5px; color: #bbb; margin-top: 2px; }
+
+    /* FOOTER */
+    .footer {
+      background: #1b3a2d;
+      padding: 14px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fl { color: #74c69d; font-size: 11px; }
+    .fr { color: #52b788; font-size: 10.5px; text-align: right; }
+
+    .note { font-size: 10.5px; color: #aaa; margin-top: 10px; line-height: 1.6; }
+    .badge {
+      display: inline-block;
+      background: #d8f3dc;
+      color: #1b3a2d;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <h1>TERRALABS</h1>
+      <div class="sub">Agricultural Instrument Calibration Software · Nairobi, Kenya</div>
+    </div>
+    <div class="q-meta">
+      <div class="qnum">QUOTATION #TRL-2026-047</div>
+      <div>Date: 28 June 2026</div>
+      <div>Valid for: 30 Days</div>
+    </div>
+  </div>
+
+  <!-- PARTIES -->
+  <div class="parties">
+    <div class="party">
+      <div class="party-label">Prepared By</div>
+      <p>
+        <strong>Terralabs Ltd</strong><br/>
+        Nairobi, Kenya<br/>
+        hello@terralabs.co.ke<br/>
+        P.O. Box 00100, Nairobi
+      </p>
+    </div>
+    <div class="party">
+      <div class="party-label">Prepared For</div>
+      <p>
+        <strong>Soil &amp; Agricultural Analysis Laboratory</strong><br/>
+        Kenya<br/>
+        <br/>
+        Attn: Lab Manager
+      </p>
+    </div>
+  </div>
+
+  <!-- INSTRUMENT -->
+  <div class="instrument">
+    <strong>Target Instrument:</strong>
+    Digital Flame Photometer — Model 381 &nbsp;|&nbsp; ESICO · ISO 9001:2015
+    <span class="specs">Na · K · Ca · Li &nbsp;|&nbsp; 0–100 ppm &nbsp;|&nbsp; Soil Testing Application</span>
+  </div>
+
+  <!-- SCOPE -->
+  <div class="section">
+    <div class="stitle">Scope of Work &amp; Itemised Costs</div>
+    <table class="scope-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Duration</th>
+          <th style="text-align:right">Amount (KES)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>1. Discovery &amp; Requirements</strong>
+            <div class="desc">Lab workflow review, instrument spec (Model 381) walkthrough, data schema design, project setup</div>
+          </td>
+          <td style="white-space:nowrap;color:#888;font-size:12px">3 days</td>
+          <td>5,000</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>2. Calibration Curve Engine</strong>
+            <div class="desc">Multi-point standard curve fitting for Na, K, Ca &amp; Li; polynomial regression, R² validation, ppm interpolation from LED readout values</div>
+          </td>
+          <td style="white-space:nowrap;color:#888;font-size:12px">1 week</td>
+          <td>20,000</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>3. Sample Logging &amp; Data Export</strong>
+            <div class="desc">Sample intake with unique IDs, per-element readings storage, standard solution tracker (lot, expiry), CSV/Excel export</div>
+          </td>
+          <td style="white-space:nowrap;color:#888;font-size:12px">4 days</td>
+          <td>8,000</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>4. QC Module &amp; PDF Report Generator</strong>
+            <div class="desc">Repeatability checks (±2 count rule), daily drift alerts, branded PDF soil analysis report with Na/K/Ca/Li results and agronomic threshold flags</div>
+          </td>
+          <td style="white-space:nowrap;color:#888;font-size:12px">1 week</td>
+          <td>12,000</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>5. Testing, Documentation &amp; Handover</strong>
+            <div class="desc">Unit tests, user manual, SOP document, technician training session, 30-day post-delivery support</div>
+          </td>
+          <td style="white-space:nowrap;color:#888;font-size:12px">3 days</td>
+          <td>5,000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- TOTALS -->
+    <div class="totals">
+      <div class="tot-row">
+        <span class="tot-label">Subtotal</span>
+        <span class="tot-amount">KES 50,000</span>
+      </div>
+      <div class="tot-row">
+        <span class="tot-label">VAT (16%) — if applicable</span>
+        <span class="tot-amount">KES 8,000</span>
+      </div>
+      <div class="tot-row grand">
+        <span class="tot-label">TOTAL QUOTED AMOUNT</span>
+        <span class="tot-amount">KES 50,000</span>
+      </div>
+    </div>
+    <p class="note">
+      Fixed-price engagement — KES 50,000 exclusive of VAT. VAT applies only to VAT-registered clients (add KES 8,000 if required).
+      No proprietary software licences. No hidden charges. Scope changes quoted separately before any work begins.
+    </p>
+  </div>
+
+  <!-- PAYMENT SCHEDULE -->
+  <div class="section">
+    <div class="stitle">Payment Schedule</div>
+    <table class="pay-table">
+      <thead>
+        <tr>
+          <th>Milestone</th>
+          <th>Due</th>
+          <th>Amount (KES)</th>
+          <th>% of Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Deposit — Contract Signing</strong>
+            <div class="status">Work commences upon receipt</div>
+          </td>
+          <td style="color:#888;font-size:12px">On signing</td>
+          <td class="amt">25,000</td>
+          <td style="color:#888">50%</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Final Payment — Delivery &amp; Sign-Off</strong>
+            <div class="status">Full source code &amp; IP transferred on receipt</div>
+          </td>
+          <td style="color:#888;font-size:12px">Week 4</td>
+          <td class="amt">25,000</td>
+          <td style="color:#888">50%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Accepted payment: M-Pesa Business · Bank Transfer (Equity / KCB / NCBA) · Cheque payable to Terralabs Ltd</p>
+  </div>
+
+  <!-- TERMS -->
+  <div class="section">
+    <div class="stitle">Terms &amp; Conditions</div>
+    <div class="terms-grid">
+      <div class="term">
+        <span class="tk">Timeline</span>
+        <span class="tv">~3.5 weeks from deposit receipt</span>
+      </div>
+      <div class="term">
+        <span class="tk">IP Rights</span>
+        <span class="tv">Full source code &amp; ownership on final payment</span>
+      </div>
+      <div class="term">
+        <span class="tk">Support</span>
+        <span class="tv">30 days bug-fix support at no extra cost</span>
+      </div>
+      <div class="term">
+        <span class="tk">Warranty</span>
+        <span class="tv">Software performs per agreed specifications</span>
+      </div>
+      <div class="term">
+        <span class="tk">Validity</span>
+        <span class="tv">Quote valid until 28 July 2026</span>
+      </div>
+      <div class="term">
+        <span class="tk">Revisions</span>
+        <span class="tv">2 rounds of revisions included</span>
+      </div>
+      <div class="term">
+        <span class="tk">Delivery</span>
+        <span class="tv">GitHub repository + installer package</span>
+      </div>
+      <div class="term">
+        <span class="tk">Governing Law</span>
+        <span class="tv">Laws of Kenya</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURES -->
+  <div class="section">
+    <div class="stitle">Acceptance &amp; Signatures</div>
+    <p style="font-size:12px;color:#888;margin-bottom:16px">
+      By signing below, both parties agree to the scope, costs, and terms outlined in this quotation.
+    </p>
+    <div class="sig-grid">
+      <div>
+        <div class="sig-box">
+          <div class="sig-name">For Terralabs Ltd</div>
+          <div class="sig-title">Authorised Signatory &nbsp;·&nbsp; Date: ___________</div>
+        </div>
+      </div>
+      <div>
+        <div class="sig-box">
+          <div class="sig-name">For Client / Laboratory</div>
+          <div class="sig-title">Authorised Signatory &nbsp;·&nbsp; Date: ___________</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="fl">Terralabs Ltd &nbsp;·&nbsp; Nairobi, Kenya &nbsp;·&nbsp; hello@terralabs.co.ke</div>
+    <div class="fr">Quote #TRL-2026-047 &nbsp;·&nbsp; 28 June 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
